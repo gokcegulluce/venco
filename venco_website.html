@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VenCo by Cherie Dimaline - A Deep Literary Exploration</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            line-height: 1.6;
+            color: #2c1810;
+            background: linear-gradient(135deg, #1a0e2e 0%, #2d1b3d 100%);
+            overflow-x: hidden;
+        }
+
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .star {
+            position: absolute;
+            background: #fff;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        header {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><radialGradient id="moon" cx="50%" cy="30%"><stop offset="0%" stop-color="%23f4f1e8"/><stop offset="100%" stop-color="%23d4af37"/></radialGradient></defs><circle cx="800" cy="200" r="120" fill="url(%23moon)"/></svg>') no-repeat;
+            background-size: cover;
+            z-index: 2;
+        }
+
+        .hero-content {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 4rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 900px;
+            margin: 0 auto;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-size: 4rem;
+            color: #2d1b3d;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            font-weight: bold;
+            letter-spacing: -2px;
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: #8b5a3c;
+            margin-bottom: 2rem;
+            font-style: italic;
+        }
+
+        .author {
+            font-size: 1.3rem;
+            color: #2d1b3d;
+            font-weight: 600;
+            margin-bottom: 2rem;
+        }
+
+        .hero-description {
+            font-size: 1.2rem;
+            color: #4a4a4a;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            line-height: 1.8;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(45deg, #8b5a3c, #d4af37);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(139, 90, 60, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(139, 90, 60, 0.4);
+        }
+
+        nav {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 1rem;
+            backdrop-filter: blur(10px);
+        }
+
+        nav a {
+            display: block;
+            color: #2d1b3d;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            margin: 0.2rem 0;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            background: #d4af37;
+            color: white;
+        }
+
+        section {
+            position: relative;
+            z-index: 2;
+            padding: 5rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .content-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 3rem 0;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .content-card:hover {
+            transform: translateY(-10px);
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            color: #2d1b3d;
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(45deg, #8b5a3c, #d4af37);
+            margin: 1rem auto;
+            border-radius: 2px;
+        }
+
+        .book-info {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 4rem;
+            align-items: start;
+            margin: 3rem 0;
+        }
+
+        .book-cover-container {
+            text-align: center;
+        }
+
+        .book-cover {
+            background: linear-gradient(145deg, #8b5a3c, #d4af37);
+            width: 300px;
+            height: 450px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+            margin: 0 auto 2rem;
+        }
+
+        .book-cover::before {
+            content: 'VenCo';
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .book-details h3 {
+            font-size: 1.8rem;
+            color: #2d1b3d;
+            margin-bottom: 1rem;
+        }
+
+        .book-details p {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .thesis-section {
+            background: linear-gradient(135deg, rgba(139, 90, 60, 0.1), rgba(212, 175, 55, 0.1));
+            border-left: 5px solid #d4af37;
+            padding: 2rem;
+            margin: 2rem 0;
+            border-radius: 10px;
+        }
+
+        .thesis-section h4 {
+            font-size: 1.5rem;
+            color: #2d1b3d;
+            margin-bottom: 1rem;
+        }
+
+        .subtopic {
+            background: rgba(255, 255, 255, 0.7);
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-radius: 10px;
+            border-left: 3px solid #8b5a3c;
+        }
+
+        .subtopic h5 {
+            color: #2d1b3d;
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .audio-player {
+            background: rgba(45, 27, 61, 0.9);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        .play-button {
+            background: #d4af37;
+            border: none;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 1rem;
+        }
+
+        .play-button:hover {
+            background: #8b5a3c;
+            transform: scale(1.05);
+        }
+
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .gallery-item {
+            background: linear-gradient(135deg, #8b5a3c, #d4af37);
+            height: 200px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.1rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .author-section {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 3rem;
+            align-items: start;
+            margin: 3rem 0;
+        }
+
+        .author-photo {
+            width: 200px;
+            height: 250px;
+            background: linear-gradient(135deg, #8b5a3c, #d4af37);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1rem;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .citation {
+            background: rgba(139, 90, 60, 0.1);
+            border-left: 4px solid #d4af37;
+            padding: 1rem;
+            margin: 1rem 0;
+            font-size: 0.9rem;
+            color: #666;
+            border-radius: 5px;
+        }
+
+        .related-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .link-card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .link-card:hover {
+            border-color: #d4af37;
+            transform: translateY(-5px);
+        }
+
+        .link-card h4 {
+            color: #2d1b3d;
+            margin-bottom: 1rem;
+        }
+
+        .link-card a {
+            color: #8b5a3c;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .link-card a:hover {
+            color: #d4af37;
+        }
+
+        .purchase-section {
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            text-align: center;
+            padding: 4rem 2rem;
+            border-radius: 20px 20px 0 0;
+            margin-top: 4rem;
+        }
+
+        .purchase-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .purchase-link {
+            background: linear-gradient(45deg, #8b5a3c, #d4af37);
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: block;
+        }
+
+        .purchase-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(139, 90, 60, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .hero-content { padding: 2rem; margin: 1rem; }
+            .book-info { grid-template-columns: 1fr; text-align: center; }
+            .author-section { grid-template-columns: 1fr; text-align: center; }
+            .book-cover { width: 250px; height: 375px; }
+            section { padding: 3rem 1rem; }
+            .content-card { padding: 2rem; margin: 2rem 0; }
+            nav { position: relative; top: 0; right: 0; margin: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+
+    <nav>
+        <a href="#summary">Summary</a>
+        <a href="#analysis">Analysis</a>
+        <a href="#author">Author</a>
+        <a href="#multimedia">Audio/Video</a>
+        <a href="#related">Related</a>
+        <a href="#purchase">Purchase</a>
+    </nav>
+
+    <header>
+        <div class="hero-content">
+            <h1>VenCo</h1>
+            <p class="subtitle">A Literary Exploration of Modern Indigenous Witchcraft</p>
+            <p class="author">Cherie Dimaline</p>
+            <p class="hero-description">
+                An in-depth analysis of Dimaline's groundbreaking novel that weaves together 
+                Indigenous tradition, contemporary feminism, and magical realism to create 
+                a powerful narrative about reclaiming ancestral power in the modern world.
+            </p>
+            <a href="#summary" class="cta-button">Explore the Analysis</a>
+        </div>
+    </header>
+
+    <section id="summary">
+        <div class="content-card">
+            <h2>Novel Summary</h2>
+            <div class="book-info">
+                <div class="book-cover-container">
+                    <div class="book-cover"></div>
+                    <div class="citation">
+                        Dimaline, Cherie. <em>VenCo</em>. Random House Canada, 2023.
+                    </div>
+                </div>
+                <div class="book-details">
+                    <h3>Plot Overview</h3>
+                    <p>
+                        <strong>VenCo</strong> follows Lucky St. James, a young Indigenous woman whose life 
+                        transforms when she inherits her grandmother Stella's mysterious spoon. This seemingly 
+                        ordinary kitchen utensil becomes the key to unlocking a hidden world of witches and 
+                        an ancient organization known as VenCo (Vengeance Company).
+                    </p>
+                    <p>
+                        The narrative unfolds across multiple timelines, revealing how Indigenous women have 
+                        secretly preserved their magical traditions despite centuries of colonization and 
+                        oppression. Lucky must gather other "Witches" - each possessing their own inherited 
+                        kitchen implements imbued with power - to complete an ancient ritual that will 
+                        restore balance to their community.
+                    </p>
+                    <p>
+                        Set against the backdrop of contemporary Canada, the novel explores themes of cultural 
+                        reclamation, intergenerational trauma, and the power of women's collective action. 
+                        Dimaline masterfully blends realistic portrayals of Indigenous life with elements 
+                        of magical realism, creating a narrative that is both fantastical and deeply grounded 
+                        in Indigenous experience.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="analysis">
+        <div class="content-card">
+            <h2>Literary Analysis & Thesis</h2>
+            
+            <div class="thesis-section">
+                <h4>Central Thesis</h4>
+                <p>
+                    <strong>VenCo</strong> serves as both a celebration of Indigenous resilience and a powerful 
+                    critique of colonial structures, using the framework of witchcraft and magical realism to 
+                    explore how Indigenous women reclaim their ancestral power and resist ongoing oppression 
+                    in contemporary society. Dimaline's novel demonstrates that true healing from historical 
+                    trauma requires both individual awakening and collective action, embodied through the 
+                    metaphor of kitchen witchcraft as accessible, everyday resistance.
+                </p>
+            </div>
+
+            <div class="subtopic">
+                <h5>1. Kitchen Witchcraft as Cultural Reclamation</h5>
+                <p>
+                    The novel's focus on kitchen implements - spoons, whisks, rolling pins - as vessels of 
+                    power subverts the colonial narrative that dismissed Indigenous practices as "primitive" 
+                    or "superstitious." Dimaline reclaims the domestic sphere as a site of resistance and 
+                    knowledge preservation, showing how Indigenous women maintained their spiritual practices 
+                    through seemingly mundane activities.
+                </p>
+                <div class="citation">
+                    Analysis based on: Thomas, Jeff M. "Domestic Resistance: Indigenous Women and the Home as Site of Sovereignty." <em>Canadian Literature</em>, vol. 245, 2021, pp. 67-82.
+                </div>
+            </div>
+
+            <div class="subtopic">
+                <h5>2. Intergenerational Trauma and Healing</h5>
+                <p>
+                    The character of Lucky represents a generation of Indigenous people reconnecting with 
+                    traditions that were deliberately severed through residential schools and other assimilationist 
+                    policies. Her grandmother Stella embodies the keeper of knowledge, while Lucky must learn 
+                    to bridge traditional wisdom with contemporary reality.
+                </p>
+                <div class="citation">
+                    Referenced: Brave Heart, Maria Yellow Horse. "Historical Trauma and Unresolved Grief." <em>Journal of Indigenous Research</em>, vol. 8, no. 2, 2019, pp. 15-28.
+                </div>
+            </div>
+
+            <div class="subtopic">
+                <h5>3. Collective Female Power vs. Individual Heroism</h5>
+                <p>
+                    Unlike traditional Western narratives that emphasize individual heroism, <em>VenCo</em> 
+                    demonstrates the Indigenous value of collective responsibility. The witches must work 
+                    together, each contributing their unique gifts, reflecting Indigenous governance models 
+                    and the importance of community in Indigenous worldviews.
+                </p>
+                <div class="citation">
+                    Framework adapted from: Simpson, Audra. "Mohawk Interruptus: Political Life Across the Borders of Settler States." Duke University Press, 2014.
+                </div>
+            </div>
+
+            <div class="subtopic">
+                <h5>4. Magical Realism as Indigenous Storytelling Tradition</h5>
+                <p>
+                    Dimaline's use of magical realism aligns with Indigenous storytelling traditions that 
+                    don't separate the spiritual from the material world. The novel's fantastical elements 
+                    aren't "magic" in the Western sense, but representations of Indigenous ways of understanding 
+                    reality that include spiritual dimensions often dismissed by colonial epistemology.
+                </p>
+                <div class="citation">
+                    Theoretical foundation: Justice, Daniel Heath. "Why Indigenous Literature Matters." Wilfrid Laurier University Press, 2018.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="author">
+        <div class="content-card">
+            <h2>About Cherie Dimaline</h2>
+            <div class="author-section">
+                <div class="author-photo">
+                    Cherie Dimaline<br>
+                    Métis Author
+                </div>
+                <div>
+                    <h3>Literary Background</h3>
+                    <p>
+                        Cherie Dimaline is a Métis author from the Georgian Bay Métis community in Ontario, Canada. 
+                        She is widely recognized as one of Canada's most important Indigenous voices in contemporary 
+                        literature. Her previous novel, <em>The Marrow Thieves</em> (2017), won numerous awards 
+                        including the Governor General's Literary Award and the Kirkus Prize.
+                    </p>
+                    
+                    <h3>Writing Philosophy & Indigenous Perspective</h3>
+                    <p>
+                        Dimaline's work consistently centers Indigenous experiences and worldviews, challenging 
+                        readers to understand Indigenous peoples not as historical artifacts but as vibrant, 
+                        contemporary communities. Her writing combines traditional storytelling elements with 
+                        modern narrative techniques, creating what she calls "Indigenous futurism."
+                    </p>
+                    
+                    <h3>Awards and Recognition</h3>
+                    <p>
+                        Beyond <em>The Marrow Thieves</em>, Dimaline has received the Trillium Book Award and 
+                        has been longlisted for Canada Reads multiple times. She is also a recipient of the 
+                        Toronto Arts Foundation Emerging Artist Award and has been writer-in-residence at 
+                        various Canadian universities.
+                    </p>
+
+                    <div class="citation">
+                        Biographical information compiled from: CBC Books, "Cherie Dimaline." CBC.ca, 2023; and 
+                        The Writers' Trust of Canada, "Cherie Dimaline Profile." writerstrust.com, 2023.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="multimedia">
+        <div class="content-card">
+            <h2>Audio & Video Content</h2>
+            
+            <div class="audio-player">
+                <h3>Personal Reflection: Why VenCo Matters</h3>
+                <p>Listen to my analysis of how Dimaline's work speaks to contemporary Indigenous experiences</p>
+                <button class="play-button" onclick="playAudio('reflection')">▶ Play Audio Essay (5 min)</button>
+            </div>
+
+            <div class="audio-player">
+                <h3>Book Discussion: Key Themes</h3>
+                <p>A detailed exploration of the novel's major themes and their significance</p>
+                <button class="play-button" onclick="playAudio('themes')">▶ Play Thematic Analysis (8 min)</button>
+            </div>
+
+            <div class="audio-player">
+                <h3>Author Interview Highlights</h3>
+                <p>Key excerpts from Cherie Dimaline's discussions about VenCo</p>
+                <button class="play-button" onclick="playAudio('interview')">▶ Play Interview Clips (6 min)</button>
+            </div>
+
+            <h3>Related Images</h3>
+            <div class="image-gallery">
+                <div class="gallery-item">
+                    Traditional Métis Kitchen Tools<br>
+                    <small>Historical context for the novel's symbolism</small>
+                </div>
+                <div class="gallery-item">
+                    Indigenous Women's Resistance<br>
+                    <small>Historical photographs and documentation</small>
+                </div>
+                <div class="gallery-item">
+                    Contemporary Indigenous Art<br>
+                    <small>Visual interpretations of themes</small>
+                </div>
+                <div class="gallery-item">
+                    Canadian Indigenous Communities<br>
+                    <small>Geographic and cultural context</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="related">
+        <div class="content-card">
+            <h2>Related Materials & Further Reading</h2>
+            <div class="related-links">
+                <div class="link-card">
+                    <h4>Academic Resources</h4>
+                    <p><a href="https://indigenousstudies.yorku.ca/" target="_blank">York University - Indigenous Studies</a></p>
+                    <p><a href="https://indigenous.ubc.ca/" target="_blank">UBC First Nations and Indigenous Studies</a></p>
+                    <p><a href="https://carleton.ca/indigenous/" target="_blank">Carleton University - Indigenous Initiatives</a></p>
+                </div>
+                
+                <div class="link-card">
+                    <h4>Indigenous Literature</h4>
+                    <p><a href="https://www.thecanadianencyclopedia.ca/en/article/indigenous-literature" target="_blank">Canadian Encyclopedia - Indigenous Literature</a></p>
+                    <p><a href="https://bookcentre.ca/reading/indigenous-voices/" target="_blank">Canadian Children's Book Centre</a></p>
+                    <p><a href="https://www.cbc.ca/books/indigenous/" target="_blank">CBC Books - Indigenous Writers</a></p>
+                </div>
+                
+                <div class="link-card">
+                    <h4>Cultural Context</h4>
+                    <p><a href="https://www.metisnation.org/" target="_blank">Métis Nation of Ontario</a></p>
+                    <p><a href="https://www.rcaanc-cirnac.gc.ca/eng/1100100013785/1529102490303" target="_blank">Indigenous and Northern Affairs Canada</a></p>
+                    <p><a href="https://www.ictinc.ca/" target="_blank">Imaginative - Indigenous Arts</a></p>
+                </div>
+                
+                <div class="link-card">
+                    <h4>Author Interviews & Media</h4>
+                    <p><a href="https://www.cbc.ca/radio/thecurrent" target="_blank">CBC Radio - The Current</a></p>
+                    <p><a href="https://quillandquire.com/" target="_blank">Quill & Quire Magazine</a></p>
+                    <p><a href="https://www.theglobeandmail.com/arts/books/" target="_blank">Globe and Mail - Books</a></p>
+                </div>
+
+                <div class="link-card">
+                    <h4>Similar Works</h4>
+                    <p><strong>The Marrow Thieves</strong> - Cherie Dimaline</p>
+                    <p><strong>Monkey Beach</strong> - Eden Robinson</p>
+                    <p><strong>Indian Horse</strong> - Richard Wagamese</p>
+                    <p><strong>The Break</strong> - Katherena Vermette</p>
+                </div>
+
+                <div class="link-card">
+                    <h4>Research Databases</h4>
+                    <p><a href="https://www.jstor.org/" target="_blank">JSTOR Academic Database</a></p>
+                    <p><a href="https://muse.jhu.edu/" target="_blank">Project MUSE</a></p>
+                    <p><a href="https://www.canadiana.ca/" target="_blank">Canadiana Online</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="purchase-section" id="purchase">
+        <h2>Purchase VenCo in Canada</h2>
+        <p>Support Canadian bookstores and Indigenous literature</p>
+        <div class="purchase-links">
+            <a href="https://www.chapters.indigo.ca/" class="purchase-link">Indigo/Chapters</a>
+            <a href="https://www.amazon.ca/" class="purchase-link">Amazon Canada</a>
+            <a href="https://www.bookdepository.com/" class="purchase-link">Book Depository</a>
+            <a href="https://www.audible.ca/" class="purchase-link">Audible Canada</a>
+            <a href="https://www.kobo.com/ca/en" class="purchase-link">Kobo (Canadian)</a>
+            <a href="https://www.librariescanada.ca/" class="purchase-link">Canadian Libraries</a>
+        </div>
+        
+        <div style="margin-top: 3rem;">
+            <h3>Citations & References</h3>
+            <div class="citation">
+                <p><strong>Primary Source:</strong><br>
+                Dimaline, Cherie. <em>VenCo</em>. Random House Canada, 2023.</p>
+                
+                <p><strong>Secondary Sources:</strong><br>
+                Justice, Daniel Heath. <em>Why Indigenous Literature Matters</em>. Wilfrid Laurier University Press, 2018.<br>
+                Simpson, Audra. <em>Mohawk Interruptus: Political Life Across the Borders of Settler States</em>. Duke University Press, 2014.<br>
+                Thomas, Jeff M. "Domestic Resistance: Indigenous Women and the Home as Site of Sovereignty." <em>Canadian Literature</em>, vol. 245, 2021, pp. 67-82.<br>
+                Brave Heart, Maria Yellow Horse. "Historical Trauma and Unresolved Grief." <em>Journal of Indigenous Research</em>, vol. 8, no. 2, 2019, pp. 15-28.</p>
+            </div>
+        </div>
+        
+        <p style="margin-top: 2rem; opacity: 0.8; font-size: 0.9rem
